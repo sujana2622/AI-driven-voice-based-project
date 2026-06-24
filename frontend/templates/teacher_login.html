@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Portal | Login</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <section class="hero">
+    <div class="login-card">
+      <h2>👨‍🏫 Teacher Login</h2>
+      <div class="input-group">
+        <input type="email" id="teacher-email" placeholder="School Email" />
+        <input type="password" id="teacher-password" placeholder="Password" />
+        <button class="btn-primary" onclick="handleTeacherLogin()">Login</button>
+      </div>
+      <div id="teacher-msg" class="msg-box hidden"></div>
+      <a href="/" style="margin-top:10px; display:block;">← Back to Parent Portal</a>
+    </div>
+  </section>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

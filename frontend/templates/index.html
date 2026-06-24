@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice Parent Portal | AI Student Info System</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span>VoiceSchool</span>
+      </div>
+      <nav>
+        <a href="/" class="nav-link active">Home</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/teacher-login" class="nav-link" style="color: #ffcc00; font-weight: bold;">Teacher Entry</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LOGIN SECTION -->
+  <section id="login-section" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">మీ పిల్లల సమాచారం<br/><span class="accent">మీ గొంతుతో!</span></h1>
+      <p class="hero-sub">Your child's info — through your voice, in your language.</p>
+
+      <!-- Language Selector -->
+      <div class="lang-selector">
+        <label>🌐 Select Language / భాష ఎంచుకోండి</label>
+        <div class="lang-buttons">
+          <button class="lang-btn active" data-lang="te">తెలుగు</button>
+          <button class="lang-btn" data-lang="hi">हिंदी</button>
+          <button class="lang-btn" data-lang="ta">தமிழ்</button>
+          <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+          <button class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <!-- Phone Login -->
+      <div class="login-card">
+        <h2>📱 Login with Phone Number</h2>
+        <div class="input-group" id="phone-step">
+          <input type="tel" id="phone-input" placeholder="Enter your phone number"
+                 maxlength="10" pattern="[0-9]{10}"/>
+          <button class="btn-primary" onclick="requestOTP()">Get OTP</button>
+        </div>
+        <div class="input-group hidden" id="otp-step">
+          <input type="text" id="otp-input" placeholder="Enter 6-digit OTP"
+                 maxlength="6" pattern="[0-9]{6}"/>
+          <button class="btn-primary" onclick="verifyOTP()">Verify</button>
+          <button class="btn-secondary" onclick="goBack()">← Back</button>
+        </div>
+        <div id="login-msg" class="msg-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="mockup-screen">
+          <div class="mockup-wave">
+            <div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+          <p class="mockup-text">🎤 "నా బిడ్డ హాజరు చెప్పు"</p>
+          <p class="mockup-reply">✅ 22/25 days present (88%)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE INTERFACE (shown after login) -->
+  <section id="voice-section" class="voice-section hidden">
+    <div class="voice-container">
+      <div class="student-card" id="student-info">
+        <span class="student-avatar">👤</span>
+        <div>
+          <h3 id="student-name">Loading...</h3>
+          <p id="student-class">Class —</p>
+        </div>
+        <button class="btn-sm" onclick="logout()">Logout</button>
+      </div>
+
+      <!-- Mic Button -->
+      <div class="mic-area">
+        <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">
+          <span class="mic-icon">🎤</span>
+          <span class="mic-label" id="mic-label">Tap to Speak</span>
+        </button>
+        <div class="pulse-ring hidden" id="pulse-ring"></div>
+      </div>
+
+      <!-- Transcript + Response -->
+      <div class="transcript-box" id="transcript-box">
+        <div class="transcript-item" id="you-said"></div>
+        <div class="response-item" id="bot-response"></div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h4>Quick Ask / త్వరగా అడగండి</h4>
+        <div class="action-grid">
+          <button class="action-btn" onclick="quickAsk('attendance')">📅 Attendance</button>
+          <button class="action-btn" onclick="quickAsk('marks')">📊 Marks</button>
+          <button class="action-btn" onclick="quickAsk('homework')">📚 Homework</button>
+          <button class="action-btn" onclick="quickAsk('announcement')">📢 Notices</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>SDG Goal 4 – Quality Education &nbsp;|&nbsp; Built for Illiterate Parents &nbsp;|&nbsp; © 2025 Team 9</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

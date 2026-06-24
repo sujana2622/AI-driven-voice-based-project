@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | VoiceSchool</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body onload="checkTeacherAuth()">
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">🎓 Teacher Portal</div>
+            <nav>
+                <span id="teacher-name-display">Welcome, Teacher</span>
+                <button onclick="logoutTeacher()" class="btn-sm">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Students</h3>
+                <p id="student-count">Loading...</p>
+            </div>
+            <div class="stat-card">
+                <h3>Class</h3>
+                <p>10-A (Example)</p>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <div class="section-header">
+                <h2>Student List</h2>
+            </div>
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Attendance</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list-body">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="studentModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="m-student-name">Student Name</h2>
+            <hr>
+            <div class="modal-body">
+                <p><strong>Roll No:</strong> <span id="m-roll"></span></p>
+                <label>Current Marks:</label>
+                <input type="number" id="m-marks" value="0">
+                <button class="btn-primary" onclick="saveMarks()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

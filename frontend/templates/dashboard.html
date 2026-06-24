@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Dashboard | VoiceSchool</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">🎓 VoiceSchool</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="s-link active" data-tab="overview">📊 Overview</a>
+      <a href="#" class="s-link" data-tab="students">👥 Students</a>
+      <a href="#" class="s-link" data-tab="attendance">📅 Attendance</a>
+      <a href="#" class="s-link" data-tab="marks">📝 Marks</a>
+      <a href="#" class="s-link" data-tab="homework">📚 Homework</a>
+      <a href="#" class="s-link" data-tab="announcements">📢 Announcements</a>
+    </nav>
+    <button class="btn-secondary sidebar-logout" onclick="teacherLogout()">Logout</button>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- OVERVIEW TAB -->
+    <section class="tab-content active" id="tab-overview">
+      <h2>Dashboard Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card blue"><span class="stat-num" id="stat-students">—</span><span>Students</span></div>
+        <div class="stat-card green"><span class="stat-num" id="stat-attendance">—%</span><span>Avg Attendance</span></div>
+        <div class="stat-card orange"><span class="stat-num" id="stat-hw">—</span><span>Pending HW</span></div>
+        <div class="stat-card purple"><span class="stat-num" id="stat-queries">—</span><span>Voice Queries Today</span></div>
+      </div>
+      <div class="recent-queries">
+        <h3>Recent Voice Interactions</h3>
+        <table class="data-table" id="recent-table">
+          <thead><tr><th>Time</th><th>Parent</th><th>Query</th><th>Intent</th><th>Language</th></tr></thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STUDENTS TAB -->
+    <section class="tab-content hidden" id="tab-students">
+      <div class="tab-header">
+        <h2>Students</h2>
+        <button class="btn-primary" onclick="openModal('add-student-modal')">+ Add Student</button>
+      </div>
+      <table class="data-table" id="students-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Section</th><th>Roll No</th><th>Actions</th></tr></thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ATTENDANCE TAB -->
+    <section class="tab-content hidden" id="tab-attendance">
+      <div class="tab-header">
+        <h2>Mark Attendance</h2>
+        <div>
+          <input type="date" id="att-date" class="date-input"/>
+          <select id="att-class" class="select-input">
+            <option value="">Select Class</option>
+          </select>
+        </div>
+      </div>
+      <div id="attendance-form-area"></div>
+      <button class="btn-primary" onclick="submitAttendance()">Save Attendance</button>
+    </section>
+
+    <!-- MARKS TAB -->
+    <section class="tab-content hidden" id="tab-marks">
+      <div class="tab-header">
+        <h2>Enter Marks</h2>
+        <button class="btn-primary" onclick="openModal('add-marks-modal')">+ Add Marks</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Marks</th><th>Max</th><th>Date</th></tr></thead>
+        <tbody id="marks-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- HOMEWORK TAB -->
+    <section class="tab-content hidden" id="tab-homework">
+      <div class="tab-header">
+        <h2>Homework</h2>
+        <button class="btn-primary" onclick="openModal('add-hw-modal')">+ Add Homework</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Student</th><th>Subject</th><th>Description</th><th>Due Date</th><th>Status</th></tr></thead>
+        <tbody id="hw-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ANNOUNCEMENTS TAB -->
+    <section class="tab-content hidden" id="tab-announcements">
+      <div class="tab-header">
+        <h2>Announcements</h2>
+        <button class="btn-primary" onclick="openModal('add-ann-modal')">+ New Announcement</button>
+      </div>
+      <div id="ann-list"></div>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+  <div class="modal-overlay hidden" id="add-student-modal">
+    <div class="modal">
+      <h3>Add Student</h3>
+      <input class="field" id="s-id" placeholder="Student ID (e.g. STU001)"/>
+      <input class="field" id="s-name" placeholder="Full Name"/>
+      <input class="field" id="s-class" placeholder="Class (e.g. 5)"/>
+      <input class="field" id="s-section" placeholder="Section (A/B/C)"/>
+      <input class="field" id="s-roll" placeholder="Roll Number"/>
+      <input class="field" id="s-phone" placeholder="Parent Phone Number"/>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addStudent()">Save</button>
+        <button class="btn-secondary" onclick="closeModal('add-student-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="add-marks-modal">
+    <div class="modal">
+      <h3>Add Marks</h3>
+      <select class="field" id="m-student"></select>
+      <input class="field" id="m-subject" placeholder="Subject"/>
+      <select class="field" id="m-type">
+        <option value="unit_test">Unit Test</option>
+        <option value="midterm">Midterm</option>
+        <option value="final">Final Exam</option>
+      </select>
+      <input class="field" id="m-marks" type="number" placeholder="Marks Obtained"/>
+      <input class="field" id="m-max" type="number" placeholder="Max Marks" value="100"/>
+      <input class="field" id="m-date" type="date"/>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addMarks()">Save</button>
+        <button class="btn-secondary" onclick="closeModal('add-marks-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="add-hw-modal">
+    <div class="modal">
+      <h3>Add Homework</h3>
+      <select class="field" id="hw-student"></select>
+      <input class="field" id="hw-subject" placeholder="Subject"/>
+      <textarea class="field" id="hw-desc" placeholder="Description"></textarea>
+      <input class="field" id="hw-due" type="date"/>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addHomework()">Save</button>
+        <button class="btn-secondary" onclick="closeModal('add-hw-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="add-ann-modal">
+    <div class="modal">
+      <h3>New Announcement</h3>
+      <input class="field" id="ann-title" placeholder="Title"/>
+      <textarea class="field" id="ann-msg" placeholder="Message" rows="4"></textarea>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addAnnouncement()">Publish</button>
+        <button class="btn-secondary" onclick="closeModal('add-ann-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
